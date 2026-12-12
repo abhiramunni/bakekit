@@ -205,3 +205,17 @@ function fmtG(g){if(g>=100)return Math.round(g)+" g";if(g>=10)return (Math.round
 function gasMark(c){const t=[[120,"¼"],[140,"1"],[150,"2"],[160,"3"],[170,"3–4"],[180,"4"],[190,"5"],[200,"6"],[220,"7"],[230,"8"],[250,"9"]];let best=t[0];for(const x of t)if(Math.abs(x[0]-c)<Math.abs(best[0]-c))best=x;return best[1];}
 function renderRecipes(){$("recipeChips").innerHTML=RECIPES.map((r,i)=>'<button class="chip'+(i===S.recipe?" on":"")+'" data-r="'+i+'">'+r.name+"</button>").join("");
 document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{S.recipe=+b.dataset.r;S.servings=RECIPES[S.recipe].base;save();renderAll();});}
+function renderScale(){const r=RECIPES[S.recipe],f=S.servings/r.base;
+$("servings").value=S.servings;$("servOut").textContent=S.servings+" "+r.unit;
+$("factorChips").innerHTML=[0.5,1,1.5,2,3].map(x=>'<button class="chip'+(Math.abs(f-x)<0.01?" on":"")+'" data-f="'+x+'">'+x+"×</button>").join("");
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{S.servings=Math.max(2,Math.min(36,Math.round(r.base*parseFloat(b.dataset.f))));save();renderScale();});
+const flour=r.ing.find(i=>/flour|maida/i.test(i[0]));const flourG=flour?flour[1]:r.ing[0][1];
+let total=0;
+$("ingBody").innerHTML=r.ing.map(i=>{const g=i[1]*f;total+=g;const pct=Math.round(i[1]/flourG*100);
+return "<tr><td>"+i[0]+"</td><td class='num'><b>"+fmtG(g)+"</b></td><td><div class='bar'><i style='width:"+Math.min(100,pct)+"%'></i></div> "+pct+"%</td><td class='num'>"+fmtG(i[1])+"</td></tr>";}).join("");
+$("scaleNote").textContent="That is "+(Math.round(f*100)/100)+"× the base recipe ("+r.base+" "+r.unit+"). Baking powder, soda, salt and spices scale fine up to 2×; beyond that, add them a little shy and taste.";
+$("ovenLine").textContent=r.oven+"°C · "+Math.round(r.oven*9/5+32)+"°F · Gas "+gasMark(r.oven);
+$("bakeLine").textContent="About "+r.mins+" minutes for the base size. "+(f>1.4?"A bigger batch in one pan needs 10–20% longer — or split it across two pans.":f<0.7?"A smaller batch bakes faster — start checking at "+Math.max(5,Math.round(r.mins*0.75))+" minutes.":"Same depth as the recipe, so keep the time and start checking 5 minutes early.");
+$("batterBox").innerHTML="<b>Total batter / dough: "+fmtG(total)+"</b><br>About "+fmtG(total/S.servings)+" per "+r.unit.slice(0,-1)+". Fill pans no more than two-thirds full — batter needs room to climb.";
+$("stRecipes").textContent=RECIPES.length;}
+function area(shape,a,b){if(shape==="round")return Math.PI*(a/2)*(a/2);if(shape==="square")return a*a;return a*b;}
