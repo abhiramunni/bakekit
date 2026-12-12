@@ -142,3 +142,22 @@ footer{color:var(--mut);font-size:13.5px;line-height:1.6;padding:10px 0 30px}
 </div></section>
 
 <section id="timer"><div class="sec-head"><div class="eyebrow">Step 3 · Bake timer</div><h2>Set it, then trust it</h2><p>Pick a stage or set your own minutes. The ring fills as time passes and BakeKit chimes when you are done — no more guessing from the sofa.</p></div>
+<div class="card"><div class="grid2">
+<div class="dial-wrap"><div class="dial" id="dial"><div class="dial-in"><b id="timerText">30:00</b><span id="timerLabel">Ready when you are</span></div></div></div>
+<div><div class="chips" id="presetChips"></div>
+<label for="customMin">Or your own minutes</label><input type="number" id="customMin" value="25" min="1" max="240">
+<div class="row"><button class="btn" id="timerStart">Start</button><button class="btn alt" id="timerPause">Pause</button><button class="btn alt" id="timerReset">Reset</button></div>
+<p class="helper" id="timerHint">Tip: start checking 5 minutes before the timer ends. Ovens lie; a skewer never does.</p></div>
+</div></div></section>
+
+<figure class="band"><img src="bakekit-flatlay.webp" alt="Baking ingredients in bronze bowls on ivory linen" onerror="this.style.display='none'"><figcaption>Weigh it. Scale it. Bake it once, bake it right.</figcaption></figure>
+
+<section id="fix"><div class="sec-head"><div class="eyebrow">Troubleshooting</div><h2>What went wrong?</h2><p>Six classic bake failures and the one change that fixes each. Change one thing at a time, or you will never know what worked.</p></div>
+<div class="grid3" id="guides"></div></section>
+
+<section id="log"><div class="sec-head"><div class="eyebrow">Your bake log</div><h2>Remember what worked</h2><p>Rate every bake and note the one thing you would change. Three entries in, this becomes your personal recipe book.</p></div>
+<div class="grid2">
+<div class="card"><h3>Log a bake</h3>
+<label for="logName">What did you bake?</label><input type="text" id="logName" placeholder="e.g. Banana bread, double batch">
+<label for="logRating">How did it turn out? (1–5)</label><input type="number" id="logRating" value="5" min="1" max="5">
+<label for="logNote">One note for next time</label><input type="text" id="logNote" placeholder="e.g. 5 min less, edges dark">
