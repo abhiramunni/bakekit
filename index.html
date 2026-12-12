@@ -76,3 +76,26 @@ th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.08em
 footer{color:var(--mut);font-size:13.5px;line-height:1.6;padding:10px 0 30px}
 @media(max-width:820px){.hero{grid-template-columns:1fr}.hero-photo{aspect-ratio:16/10;border-radius:22px}.stats{grid-template-columns:repeat(2,1fr)}.steps,.grid2,.grid3{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="intro" role="button" aria-label="Skip intro"><div class="intro-logo"><svg width="76" height="76" viewBox="0 0 64 64"><path d="M18 32h28l-4 22H22z" fill="#c2542f"/><path d="M16 32c-4-8 4-14 9-11 1-6 12-6 14 0 5-3 13 3 9 11z" fill="#e8a33d"/><circle cx="32" cy="15" r="4" fill="#c2542f"/></svg></div><div class="intro-title" id="introTitle"></div><div class="intro-sub">Scale it · Convert it · Bake it right</div><div class="intro-bar"><i></i></div><div class="intro-sub">Tap to skip</div></div>
+
+<header class="topbar"><div class="wrap"><div class="logo">Bake<b>Kit</b></div><div class="pill">No signup · stays in your browser</div></div></header>
+
+<main class="wrap">
+<div class="hero">
+<div><div class="eyebrow">Home baking, without the maths headache</div>
+<h1>Any recipe, <em>any size</em>, baked right.</h1>
+<p>Recipe serves 8 but you need 20? Pan is square, recipe says round? Cups on the page, grams on your scale? BakeKit does all three conversions in seconds — then times the bake and remembers how it turned out.</p>
+<div class="row"><a href="#scale"><button class="btn">Scale a recipe</button></a><a href="#timer"><button class="btn alt">Start a timer</button></a></div></div>
+<div class="hero-photo"><img src="bakekit-hero.webp" alt="Fresh banana bread on a wooden board in warm kitchen light" onerror="this.style.display='none'"></div>
+</div>
+
+<div class="stats">
+<div class="stat"><b id="stRecipes">6</b><span>recipes ready to scale</span></div>
+<div class="stat"><b id="stBakes">0</b><span>bakes in your log</span></div>
+<div class="stat"><b id="stRating">—</b><span>your average rating</span></div>
+<div class="stat"><b id="stChecks">0/8</b><span>mise en place ready</span></div>
+</div>
+
+<div class="steps">
+<div class="step"><i>1</i><h3>Pick &amp; scale</h3><p>Choose a bake and drag the servings. Every ingredient rescales in grams, with baker's percentages.</p></div>
