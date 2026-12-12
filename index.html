@@ -48,3 +48,17 @@ select,input[type=number],input[type=text]{width:100%;padding:11px 12px;border:1
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 table{width:100%;border-collapse:collapse;margin-top:10px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);font-size:15px}
 th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.08em}td.num,th.num{text-align:right;font-family:"JetBrains Mono",monospace}
+.bar{height:8px;background:var(--paper2);border-radius:9px;overflow:hidden;min-width:70px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--terra))}
+.btn{background:var(--terra);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer;font-family:inherit;font-size:15px}
+.btn.alt{background:#fff;color:var(--ink);border:1.5px solid var(--line)}.btn:active{transform:scale(.98)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.big{font-family:Fraunces,serif;font-size:34px}.helper{color:var(--mut);font-size:14px;line-height:1.5}
+.verdict{background:linear-gradient(135deg,#fff3dc,#ffe7cf);border:1px solid #ecc894;border-radius:16px;padding:16px;margin-top:16px;line-height:1.55}
+.dial-wrap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.dial{width:220px;height:220px;border-radius:50%;background:conic-gradient(var(--terra) calc(var(--p,0)*1%),var(--paper2) 0);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px var(--line)}
+.dial-in{width:182px;height:182px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dial-in b{font-family:"JetBrains Mono",monospace;font-size:40px}.dial-in span{color:var(--mut);font-size:13px;font-weight:700}
+.guide h3{font-size:19px;margin-bottom:6px}.guide p{color:var(--mut);line-height:1.55;margin:0;font-size:14.5px}
+.guide .fix{margin-top:10px;background:#f6ecd8;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.5}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--terra);margin-top:1px}.check.done span{text-decoration:line-through;color:var(--mut)}
