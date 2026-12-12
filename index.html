@@ -276,3 +276,10 @@ intro.addEventListener("click",hideIntro);
 setTimeout(hideIntro,S.seen?1400:3800);
 function maybeCoach(){if(S.seen)return;S.seen=true;save();
 const steps=[["Welcome to BakeKit","Pick a recipe and drag the servings — every ingredient rescales in grams."],["Convert anything","Cups to grams, pan swaps and oven temperatures live in Step 2."],["Log every bake","Rate the result and note one change. Future you says thanks."]];
+let i=0;const box=document.createElement("div");box.className="coach";document.body.appendChild(box);
+function draw(){box.innerHTML="<h3>"+steps[i][0]+"</h3><p>"+steps[i][1]+'</p><div class="row"><button class="btn" id="coachNext">'+(i<2?"Next":"Start baking")+'</button><button class="btn alt" id="coachSkip">Skip tour</button></div>';
+$("coachNext").onclick=()=>{i++;if(i>=3)box.remove();else draw();};
+$("coachSkip").onclick=()=>box.remove();}
+draw();}
+renderPresets();renderGuides();renderAll();renderTimer();
+</script></body></html>
