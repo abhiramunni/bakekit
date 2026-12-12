@@ -161,3 +161,23 @@ footer{color:var(--mut);font-size:13.5px;line-height:1.6;padding:10px 0 30px}
 <label for="logName">What did you bake?</label><input type="text" id="logName" placeholder="e.g. Banana bread, double batch">
 <label for="logRating">How did it turn out? (1–5)</label><input type="number" id="logRating" value="5" min="1" max="5">
 <label for="logNote">One note for next time</label><input type="text" id="logNote" placeholder="e.g. 5 min less, edges dark">
+<div class="row"><button class="btn" id="addLog">Add to log</button><button class="btn alt" id="copySummary">Copy my summary</button></div>
+<div id="logList"></div></div>
+<div class="card"><h3>Mise en place — before you start</h3><p class="helper">Everything out, weighed and at room temperature. Ten calm minutes here saves the mid-bake panic.</p>
+<div id="checkList"></div>
+<div class="row"><button class="btn alt" id="resetChecks">Reset checklist</button><button class="btn alt" id="eraseAll">Erase everything</button></div>
+</div></div></section>
+
+<footer>BakeKit amounts are careful home-baking estimates — your oven, pan colour and altitude all shift results a little. Always check doneness with a skewer or thermometer, and never leave a hot oven unattended. Everything you enter stays in this browser's local storage; nothing is uploaded.</footer>
+</main>
+
+<nav class="dock"><a href="#scale">Scale</a><a href="#convert">Convert</a><a href="#timer">Timer</a><a href="#fix">Fix it</a><a href="#log">My log</a></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const RECIPES=[
+{name:"Banana Bread",unit:"slices",base:8,oven:175,mins:55,ing:[["Ripe bananas (mashed)",300],["Maida / plain flour",250],["Brown sugar",150],["Butter (melted)",80],["Eggs",100],["Baking soda",5],["Cinnamon",3],["Salt",3],["Walnuts (optional)",60]]},
+{name:"Choco-Chip Cookies",unit:"cookies",base:12,oven:180,mins:12,ing:[["Maida / plain flour",280],["Butter (soft)",170],["Brown sugar",150],["White sugar",80],["Eggs",50],["Chocolate chips",180],["Baking soda",5],["Vanilla extract",5],["Salt",3]]},
+{name:"Vanilla Sponge Cake",unit:"slices",base:8,oven:170,mins:35,ing:[["Maida / plain flour",200],["Sugar",200],["Butter (soft)",200],["Eggs",200],["Milk",60],["Baking powder",8],["Vanilla extract",5],["Salt",2]]},
