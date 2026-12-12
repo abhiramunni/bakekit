@@ -99,3 +99,28 @@ footer{color:var(--mut);font-size:13.5px;line-height:1.6;padding:10px 0 30px}
 
 <div class="steps">
 <div class="step"><i>1</i><h3>Pick &amp; scale</h3><p>Choose a bake and drag the servings. Every ingredient rescales in grams, with baker's percentages.</p></div>
+<div class="step"><i>2</i><h3>Convert</h3><p>Cups to grams, round pan to square, Celsius to gas mark — the three conversions that ruin bakes.</p></div>
+<div class="step"><i>3</i><h3>Bake &amp; log</h3><p>Run the timer, tick your prep, then rate the result so next time starts smarter.</p></div>
+</div>
+
+<section id="scale"><div class="sec-head"><div class="eyebrow">Step 1 · Recipe scaler</div><h2>How much are you making?</h2><p>Pick a recipe, then set the servings you actually need. Amounts update instantly — flour is always 100%, everything else is shown against it, just like professional bakers do.</p></div>
+<div class="card">
+<div class="chips" id="recipeChips"></div>
+<div class="grid2"><div>
+<label for="servings">Servings you want: <span class="mono" id="servOut"></span></label>
+<input type="range" id="servings" min="2" max="36" step="1">
+<div class="chips" id="factorChips"></div>
+<p class="helper" id="scaleNote"></p>
+</div><div>
+<label>Oven for this bake</label><div class="big" id="ovenLine"></div>
+<p class="helper" id="bakeLine"></p>
+<div class="verdict" id="batterBox"></div>
+</div></div>
+<table><thead><tr><th>Ingredient</th><th class="num">You need</th><th>Baker's %</th><th class="num">Base recipe</th></tr></thead><tbody id="ingBody"></tbody></table>
+<div class="row"><button class="btn" id="copyList">Copy shopping list</button><button class="btn alt" id="logThis">I baked this — log it</button></div>
+</div></section>
+
+<section id="convert"><div class="sec-head"><div class="eyebrow">Step 2 · Conversions</div><h2>Cups, pans and oven dials</h2><p>The three silent bake-killers, sorted. Weighing beats scooping every time — a cup of flour can swing by 30 grams depending on how you fill it.</p></div>
+<div class="grid2">
+<div class="card"><h3>Cups → grams</h3>
+<label for="convIng">Ingredient</label><select id="convIng"></select>
