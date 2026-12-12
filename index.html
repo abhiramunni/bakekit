@@ -219,3 +219,17 @@ $("bakeLine").textContent="About "+r.mins+" minutes for the base size. "+(f>1.4?
 $("batterBox").innerHTML="<b>Total batter / dough: "+fmtG(total)+"</b><br>About "+fmtG(total/S.servings)+" per "+r.unit.slice(0,-1)+". Fill pans no more than two-thirds full — batter needs room to climb.";
 $("stRecipes").textContent=RECIPES.length;}
 function area(shape,a,b){if(shape==="round")return Math.PI*(a/2)*(a/2);if(shape==="square")return a*a;return a*b;}
+function renderConvert(){const ing=$("convIng").value,cups=parseFloat($("convCups").value)||0,g=DENSITY[ing]*cups;
+$("convOut").innerHTML="<b>"+cups+" cup"+(cups===1?"":"s")+" of "+ing.toLowerCase()+" ≈ "+fmtG(g)+"</b><br>That is about "+Math.round(cups*16)+" tablespoons, or "+Math.round(cups*48)+" teaspoons. Weigh it if you can — grams never lie.";
+const c=+$("ovenC").value;$("ovenCOut").textContent=c+"°C";
+$("ovenOut").innerHTML="<b>"+c+"°C = "+Math.round(c*9/5+32)+"°F = Gas Mark "+gasMark(c)+"</b><br>"+(c<160?"Gentle heat — fruit cakes, meringues, slow bakes.":c<=185?"The home-baking sweet spot — most cakes and cookies live here.":"Hot and fast — breads, rolls and pastry that need a strong rise.");
+const fa=area($("panFromShape").value,parseFloat($("panFromA").value)||8,parseFloat($("panFromB").value)||12);
+const ta=area($("panToShape").value,parseFloat($("panToA").value)||8,parseFloat($("panToB").value)||12);
+const ratio=ta/fa;
+$("panOut").innerHTML="<b>Recipe pan ≈ "+Math.round(fa)+" sq in · Your pan ≈ "+Math.round(ta)+" sq in</b><br>"+
+(Math.abs(ratio-1)<0.06?"Nearly identical — use the recipe exactly as written, same time, same temperature.":
+ratio>1?"Your pan is "+Math.round((ratio-1)*100)+"% bigger. Scale the recipe by <b>"+(Math.round(ratio*100)/100)+"×</b> to keep the same depth, or bake as-is and check 5–10 minutes early for a thinner result.":
+"Your pan is "+Math.round((1-ratio)*100)+"% smaller. Scale the recipe by <b>"+(Math.round(ratio*100)/100)+"×</b>, or bake the extra as muffins — never fill past two-thirds.");}
+let timer={total:1800,left:1800,run:false,id:null,label:"Ready when you are"};
+function fmtT(s){s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+function renderTimer(){$("timerText").textContent=fmtT(timer.left);$("timerLabel").textContent=timer.label;
