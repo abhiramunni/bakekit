@@ -233,3 +233,15 @@ ratio>1?"Your pan is "+Math.round((ratio-1)*100)+"% bigger. Scale the recipe by 
 let timer={total:1800,left:1800,run:false,id:null,label:"Ready when you are"};
 function fmtT(s){s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
 function renderTimer(){$("timerText").textContent=fmtT(timer.left);$("timerLabel").textContent=timer.label;
+$("dial").style.setProperty("--p",timer.total?((timer.total-timer.left)/timer.total*100):0);
+$("timerStart").textContent=timer.run?"Running…":(timer.left<timer.total&&timer.left>0?"Resume":"Start");}
+function setTimer(min,label){clearInterval(timer.id);timer={total:min*60,left:min*60,run:false,id:null,label:label};renderTimer();}
+function beep(){try{const ctx=new(window.AudioContext||window.webkitAudioContext)();[0,0.35,0.7].forEach(t=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=880;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(0.18,ctx.currentTime+t);o.start(ctx.currentTime+t);o.stop(ctx.currentTime+t+0.3);});}catch(e){}}
+function renderPresets(){$("presetChips").innerHTML=PRESETS.map(p=>'<button class="chip" data-m="'+p[1]+'" data-l="'+p[0]+'">'+p[0]+" · "+p[1]+" min</button>").join("");
+document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{setTimer(+b.dataset.m,b.dataset.l);toast(b.dataset.l+" — "+b.dataset.m+" minutes set");});}
+function renderGuides(){$("guides").innerHTML=GUIDES.map(g=>'<div class="card guide"><h3>'+g[0]+"</h3><p>"+g[1]+'</p><div class="fix"><b>Fix:</b> '+g[2]+"</div></div>").join("");}
+function stars(n){return "★★★★★".slice(0,n)+"☆☆☆☆☆".slice(0,5-n);}
+function renderLog(){$("logList").innerHTML=S.log.length?S.log.map((l,i)=>'<div class="log-item"><div><b>'+l.name+'</b> <span class="stars">'+stars(l.rating)+"</span><br><span class='helper'>"+(l.note||"")+" · "+l.date+'</span></div><button class="del" data-del="'+i+'">Remove</button></div>').join(""):'<p class="helper">No bakes logged yet. Your first one goes here.</p>';
+document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{S.log.splice(+b.dataset.del,1);save();renderLog();});
+$("stBakes").textContent=S.log.length;
+$("stRating").textContent=S.log.length?(Math.round(S.log.reduce((a,l)=>a+l.rating,0)/S.log.length*10)/10)+" / 5":"—";}
