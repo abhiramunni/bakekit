@@ -193,3 +193,15 @@ const GUIDES=[
 ["Dry & crumbly","Overbaked by even five minutes, or too little fat and sugar for the flour.","Check 5 minutes early; next time add 2 tbsp milk or yoghurt."],
 ["Burnt edges, raw middle","Oven too hot, or a dark pan absorbing extra heat.","Drop 10–15°C, use a light-coloured pan, and tent foil over the top if it browns fast."],
 ["Cookies spread flat","Butter was melted or too soft, and the dough went in warm.","Chill shaped dough 30–60 minutes before baking."],
+["Bread did not rise","Yeast met water that was too hot, or the room was cold and proofing was rushed.","Liquid should feel warm, not hot (about 40°C); proof until doubled, however long that takes."]];
+const CHECKS=["Oven preheating, rack in the middle","Pan greased and lined","Everything weighed out","Eggs and butter at room temperature","Dry ingredients whisked together","Timer and skewer within reach","Cooling rack ready","Sink of warm soapy water for bowls"];
+let S={recipe:0,servings:8,log:null,checks:null,seen:false};
+try{const raw=localStorage.getItem("bakekit_v1");if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+if(!Array.isArray(S.log))S.log=[{name:"Banana bread, first try",rating:5,note:"Walnuts on top = crunch. Keep.",date:"Sample"},{name:"Brownies, 8-inch pan",rating:4,note:"2 min less for fudgier centre.",date:"Sample"}];
+if(!Array.isArray(S.checks)||S.checks.length!==CHECKS.length)S.checks=CHECKS.map(()=>false);
+function save(){try{localStorage.setItem("bakekit_v1",JSON.stringify(S));}catch(e){}}
+let toastT;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2400);}
+function fmtG(g){if(g>=100)return Math.round(g)+" g";if(g>=10)return (Math.round(g*2)/2)+" g";return (Math.round(g*10)/10)+" g";}
+function gasMark(c){const t=[[120,"¼"],[140,"1"],[150,"2"],[160,"3"],[170,"3–4"],[180,"4"],[190,"5"],[200,"6"],[220,"7"],[230,"8"],[250,"9"]];let best=t[0];for(const x of t)if(Math.abs(x[0]-c)<Math.abs(best[0]-c))best=x;return best[1];}
+function renderRecipes(){$("recipeChips").innerHTML=RECIPES.map((r,i)=>'<button class="chip'+(i===S.recipe?" on":"")+'" data-r="'+i+'">'+r.name+"</button>").join("");
+document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{S.recipe=+b.dataset.r;S.servings=RECIPES[S.recipe].base;save();renderAll();});}
