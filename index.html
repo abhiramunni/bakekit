@@ -31,3 +31,20 @@ h1,h2,h3{font-family:Fraunces,serif;margin:0}.mono{font-family:"JetBrains Mono",
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .stat b{font-family:Fraunces,serif;font-size:28px;display:block}.stat span{color:var(--mut);font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 34px}
+.step{border:1.5px dashed var(--bronze);border-radius:16px;padding:16px;background:rgba(255,250,240,.6)}
+.step i{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--terra);color:#fff;align-items:center;justify-content:center;font-style:normal;font-weight:800;margin-bottom:8px}
+.step p{margin:4px 0 0;color:var(--mut);font-size:14px;line-height:1.45}
+section{margin:38px 0}.sec-head{margin-bottom:16px}.sec-head h2{font-size:clamp(26px,4vw,38px);margin:6px 0}
+.sec-head p{color:var(--mut);margin:0;max-width:66ch;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 10px 28px rgba(80,45,10,.07)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:9px 15px;font-weight:700;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink)}
+.chip.on{background:var(--ink);color:#faf3e7;border-color:var(--ink)}
+.chip:hover{border-color:var(--bronze)}
+label{font-size:13px;font-weight:800;color:var(--mut);display:block;margin:14px 0 6px}
+input[type=range]{width:100%;accent-color:var(--terra)}
+select,input[type=number],input[type=text]{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+table{width:100%;border-collapse:collapse;margin-top:10px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);font-size:15px}
+th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.08em}td.num,th.num{text-align:right;font-family:"JetBrains Mono",monospace}
