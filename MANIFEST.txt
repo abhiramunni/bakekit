@@ -1,0 +1,10 @@
+BakeKit — file manifest
+index.html — the whole app (single file)
+README.md — project readme
+bakekit-hero.webp — hero photo (AI-generated)
+bakekit-flatlay.webp — flat-lay photo (AI-generated)
+favicon.svg — cupcake favicon
+404.html — not-found page
+robots.txt — crawler rules
+.nojekyll — serve files as-is on GitHub Pages
+LICENSE — MIT
