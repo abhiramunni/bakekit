@@ -258,3 +258,21 @@ copyText(r.name+" — "+S.servings+" "+r.unit+" ("+(Math.round(f*100)/100)+"×)\
 $("logThis").onclick=()=>{$("logName").value=RECIPES[S.recipe].name+", "+S.servings+" "+RECIPES[S.recipe].unit;document.getElementById("log").scrollIntoView({behavior:"smooth"});toast("Name filled in — rate it and save");};
 $("timerStart").onclick=()=>{if(timer.run)return;if(timer.left<=0)timer.left=timer.total;timer.run=true;timer.label="Baking… stay nearby";
 clearInterval(timer.id);timer.id=setInterval(()=>{timer.left--;if(timer.left<=0){timer.left=0;timer.run=false;timer.label="Done — check it now";clearInterval(timer.id);beep();toast("Timer done — check your bake");}renderTimer();},1000);renderTimer();};
+$("timerPause").onclick=()=>{timer.run=false;clearInterval(timer.id);timer.label="Paused";renderTimer();};
+$("timerReset").onclick=()=>setTimer(Math.max(1,parseFloat($("customMin").value)||25),"Ready when you are");
+$("customMin").addEventListener("change",()=>setTimer(Math.max(1,parseFloat($("customMin").value)||25),"Your timer"));
+$("addLog").onclick=()=>{const name=$("logName").value.trim();if(!name){toast("Give the bake a name first");return;}
+let rating=Math.max(1,Math.min(5,parseInt($("logRating").value)||5));
+S.log.unshift({name:name,rating:rating,note:$("logNote").value.trim(),date:new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})});
+$("logName").value="";$("logNote").value="";save();renderLog();toast("Logged — nice bake");};
+$("copySummary").onclick=()=>copyText("My BakeKit log ("+S.log.length+" bakes)\n"+S.log.map(l=>"- "+l.name+" ("+l.rating+"/5) "+l.note).join("\n"),"Summary copied");
+$("resetChecks").onclick=()=>{S.checks=CHECKS.map(()=>false);save();renderChecks();toast("Checklist reset");};
+let eraseArm=false;$("eraseAll").onclick=()=>{if(!eraseArm){eraseArm=true;$("eraseAll").textContent="Tap again to erase all";setTimeout(()=>{eraseArm=false;$("eraseAll").textContent="Erase everything";},3000);return;}
+S.log=[];S.checks=CHECKS.map(()=>false);save();renderAll();$("eraseAll").textContent="Erase everything";toast("Everything erased");};
+/* intro + coach */
+$("introTitle").innerHTML="BakeKit".split("").map((c,i)=>'<span style="animation-delay:'+(i*0.07)+'s">'+c+"</span>").join("");
+const intro=$("intro");function hideIntro(){intro.classList.add("gone");setTimeout(()=>intro.remove(),700);maybeCoach();}
+intro.addEventListener("click",hideIntro);
+setTimeout(hideIntro,S.seen?1400:3800);
+function maybeCoach(){if(S.seen)return;S.seen=true;save();
+const steps=[["Welcome to BakeKit","Pick a recipe and drag the servings — every ingredient rescales in grams."],["Convert anything","Cups to grams, pan swaps and oven temperatures live in Step 2."],["Log every bake","Rate the result and note one change. Future you says thanks."]];
