@@ -245,3 +245,16 @@ function renderLog(){$("logList").innerHTML=S.log.length?S.log.map((l,i)=>'<div 
 document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{S.log.splice(+b.dataset.del,1);save();renderLog();});
 $("stBakes").textContent=S.log.length;
 $("stRating").textContent=S.log.length?(Math.round(S.log.reduce((a,l)=>a+l.rating,0)/S.log.length*10)/10)+" / 5":"—";}
+function renderChecks(){$("checkList").innerHTML=CHECKS.map((c,i)=>'<label class="check'+(S.checks[i]?" done":"")+'"><input type="checkbox" data-c="'+i+'"'+(S.checks[i]?" checked":"")+'><span>'+c+"</span></label>").join("");
+document.querySelectorAll("[data-c]").forEach(b=>b.onchange=()=>{S.checks[+b.dataset.c]=b.checked;save();renderChecks();});
+$("stChecks").textContent=S.checks.filter(Boolean).length+"/"+CHECKS.length;}
+function renderAll(){renderRecipes();renderScale();renderConvert();renderLog();renderChecks();}
+function copyText(t,msg){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>toast(msg),()=>toast(msg));}else toast(msg);}
+$("servings").addEventListener("input",e=>{S.servings=+e.target.value;save();renderScale();});
+["convIng","convCups","ovenC","panFromShape","panFromA","panFromB","panToShape","panToA","panToB"].forEach(id=>{$(id).addEventListener("input",renderConvert);$(id).addEventListener("change",renderConvert);});
+$("convIng").innerHTML=Object.keys(DENSITY).map(k=>"<option>"+k+"</option>").join("");
+$("copyList").onclick=()=>{const r=RECIPES[S.recipe],f=S.servings/r.base;
+copyText(r.name+" — "+S.servings+" "+r.unit+" ("+(Math.round(f*100)/100)+"×)\n"+r.ing.map(i=>"- "+i[0]+": "+fmtG(i[1]*f)).join("\n")+"\nOven "+r.oven+"°C, about "+r.mins+" min","Shopping list copied");};
+$("logThis").onclick=()=>{$("logName").value=RECIPES[S.recipe].name+", "+S.servings+" "+RECIPES[S.recipe].unit;document.getElementById("log").scrollIntoView({behavior:"smooth"});toast("Name filled in — rate it and save");};
+$("timerStart").onclick=()=>{if(timer.run)return;if(timer.left<=0)timer.left=timer.total;timer.run=true;timer.label="Baking… stay nearby";
+clearInterval(timer.id);timer.id=setInterval(()=>{timer.left--;if(timer.left<=0){timer.left=0;timer.run=false;timer.label="Done — check it now";clearInterval(timer.id);beep();toast("Timer done — check your bake");}renderTimer();},1000);renderTimer();};
